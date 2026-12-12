@@ -447,6 +447,8 @@ describe("Codex rollout resolution", () => {
   it("reads the thread a TUI was resumed on from its command line", () => {
     const thread = "01a0a337-19e8-7712-92f5-aa0883392afd";
     expect(resumedThread([["node", "/usr/bin/codex", "resume", thread, "--yolo"], ["/vendor/codex", "resume"]])).toBe(thread);
+    expect(resumedThread([["codex", "resume", "-s", "danger-full-access", thread]])).toBe(thread);
+    expect(resumedThread([["codex", "resume", "--model", "gpt", "-c", "a=b", thread, "go on"]])).toBe(thread);
     expect(resumedThread([["codex", "resume", "--last"], ["codex"]])).toBeNull();
     expect(resumedThread([["codex", "exec", "resume"]])).toBeNull();
     expect(resumedThread([])).toBeNull();
